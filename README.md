@@ -1,420 +1,207 @@
-# TailAdmin Laravel - Tailwind CSS Free Laravel Dashboard
+📦 Sistem Manajemen Logistik
 
-**TailAdmin Laravel** is a modern, production-ready admin dashboard template powered by **Laravel 12**, **Tailwind CSS v4**, **Alpine.js**, and a clean, modular architecture. TailAdmin is one of the most popular Tailwind CSS dashboard now also available for Larvael. It’s designed for building fast, scalable admin panels, CRM dashboards, SaaS backends, and any data-driven application where clarity and performance matter.
-![TailAdmin - Next.js Dashboard Preview](./tailadmin-laravel.png)
+Laravel 12 + Livewire 4 + TailAdmin
 
+Aplikasi ini adalah sistem manajemen logistik berbasis Laravel 12, Livewire 4, dan TailAdmin (Tailwind CSS v4) yang dirancang untuk mengelola data distribusi barang secara terstruktur, efisien, dan interaktif.
 
-## Quick Links
+Aplikasi mendukung import data multi-sheet Excel, validasi otomatis, deteksi duplikat, fuzzy matching (anti typo), serta visualisasi data dalam bentuk grafik interaktif.
 
-* [✨ Get TailAdmin Laravel](https://tailadmin.com/laravel)
-* [📄 Documentation](https://tailadmin.com/docs)
-* [⬇️ Download](https://tailadmin.com/download)
-* [🌐 Live Demo](https://laravel-demo.tailadmin.com)
+✨ Fitur Utama
+📥 Import Excel Multi-Sheet
 
-Here’s a tighter, more search-friendly version that highlights value and avoids fluff while keeping your structure intact.
+Upload file .xlsx / .xls
 
-## ✨ Key Features
+Membaca semua sheet secara otomatis
 
-* 🚀 **Laravel 12 Core** - Built on the latest Laravel release with improved routing, security, and Blade templating
-* 🎨 **Tailwind CSS v4** - Utility-first styling for rapid, consistent UI development
-* ⚡ **Alpine.js Interactivity** - Lightweight reactivity without a heavy JavaScript framework
-* 📦 **Vite Build System** - Fast dev server, instant HMR, and optimized production builds
-* 📱 **Fully Responsive Layouts** - Smooth, mobile-first design that adapts across all screen sizes
-* 🌙 **Built-in Dark Mode** - Ready-to-use modern dark theme for better usability and aesthetics
-* 📊 **Advanced UI Components** - Charts, data tables, forms, calendars, modals, and reusable blocks for complex dashboards
-* 🎯 **Production-Ready Dashboard UI** - Clean, modern interface crafted for real apps, not placeholder demos
+Mengambil tanggal PO & On Site
 
-### Other Versions
+Parsing otomatis format tanggal (Excel numeric & string)
 
-- [Next.js Version](https://github.com/TailAdmin/free-nextjs-admin-dashboard)
-- [React.js Version](https://github.com/TailAdmin/free-react-tailwind-admin-dashboard)
-- [Vue.js Version](https://github.com/TailAdmin/vue-tailwind-admin-dashboard)
-- [Angular Version](https://github.com/TailAdmin/free-angular-tailwind-dashboard)
-- [Laravel Version](https://github.com/TailAdmin/tailadmin-laravel)
+Preview data sebelum disimpan
 
-## 📋 Requirements
-To set up TailAdmin Laravel, make sure your environment includes:
+🔎 Fuzzy Matching (Anti Typo)
 
-* **PHP 8.2+**
-* **Composer** (PHP dependency manager)
-* **Node.js 18+** and **npm** (for compiling frontend assets)
-* **Database** - Works with SQLite (default), MySQL, or PostgreSQL
+Deteksi kemiripan nama barang menggunakan algoritma Levenshtein
 
-### Tailwind CSS Laravel Dashboard
+Menampilkan persentase kemiripan
 
-TailAdmin delivers a refined Tailwind CSS Laravel Dashboard experience, combining Laravel’s robust backend with Tailwind’s flexible utility classes. The result is a clean, fast, and customizable dashboard that helps developers build modern admin interfaces without the usual front-end complexity. It’s ideal for teams looking for a Tailwind-powered Laravel starter that stays lightweight and easy to scale.
+Mencegah duplikasi data akibat kesalahan penulisan
 
-### Laravel Admin Dashboard
+📊 Dashboard & Analitik
 
-If you’re searching for a dependable Laravel Admin Dashboard template that’s easy to set up and ready for production, TailAdmin fits the job. It offers a polished UI, reusable components, optimized performance, and all the essentials needed to launch dashboards, CRM systems, and internal tools quickly. It gives developers a solid foundation, so projects move faster with fewer decisions to worry about.
+📈 Grafik Tren Bulanan (Line Chart)
 
-### Check Your Environment
+🍩 Distribusi Volume Barang (Donut Chart)
 
-Verify your installations:
+📊 Perbandingan Total Biaya (Bar Chart)
 
-```bash
-php -v
-composer -V
-node -v
-npm -v
-```
+Filter berdasarkan rentang tanggal
 
-## 🚀 Quick Start Installation
+Auto refresh chart via Livewire event
 
-### Step 1: Clone the Repository
+📂 Manajemen Data Logistik
 
-```bash
-git clone https://github.com/TailAdmin/tailadmin-laravel.git
-cd tailadmin-laravel
-```
+Pagination
 
-### Step 2: Install PHP Dependencies
+Search realtime
 
-```bash
+Filter berdasarkan bulan
+
+Filter berdasarkan nama sheet
+
+Sorting kolom dinamis
+
+Expandable row detail
+
+Edit & hapus data
+
+Validasi tanggal (On Site ≥ PO)
+
+Proteksi duplikasi (unique per nama + tanggal PO)
+
+⚡ Sistem Notifikasi Modern
+
+Modal notifikasi interaktif
+
+Success / Warning / Error state
+
+Detail error validasi ditampilkan secara jelas
+
+🔄 Upsert Database
+
+Penyimpanan batch menggunakan upsert
+
+Optimasi performa untuk data besar
+
+Transaksi database untuk keamanan data
+
+🛠️ Teknologi yang Digunakan
+
+Laravel 12
+
+Livewire 4
+
+TailAdmin (Tailwind CSS v4)
+
+Alpine.js
+
+Maatwebsite Excel
+
+PhpSpreadsheet
+
+MySQL / SQLite Support
+
+📊 Arsitektur Sistem
+
+Aplikasi terdiri dari 3 modul utama:
+
+Data Table Logistik
+
+Query aggregation (SUM jumlah & total harga)
+
+Filter & grouping per bulan
+
+Sorting dinamis
+
+Validasi & duplikasi check
+
+Import Excel Engine
+
+Multi-sheet reader
+
+Date transformer
+
+Fuzzy duplicate detection
+
+Data preview sebelum commit
+
+Analytics Engine
+
+Trend aggregation berdasarkan driver database (MySQL / SQLite)
+
+Grouping by month
+
+Dynamic chart rendering via event dispatch
+
+🚀 Instalasi
+git clone <repository-url>
+cd project-folder
 composer install
-```
-
-This command will install all Laravel dependencies defined in `composer.json`.
-
-### Step 3: Install Node.js Dependencies
-
-```bash
 npm install
-```
-
-Or if you prefer yarn or pnpm:
-
-```bash
-# Using yarn
-yarn install
-
-# Using pnpm
-pnpm install
-```
-
-### Step 4: Environment Configuration
-
-Copy the example environment file:
-
-```bash
 cp .env.example .env
-```
-
-**For Windows users:**
-
-```bash
-copy .env.example .env
-```
-
-**Or create it programmatically:**
-
-```bash
-php -r "file_exists('.env') || copy('.env.example', '.env');"
-```
-
-### Step 5: Generate Application Key
-
-```bash
 php artisan key:generate
-```
 
-This creates a unique encryption key for your application.
+Setup database di .env, lalu:
 
-### Step 6: Configure Database
-
-#### Option A: Using MySQL/PostgreSQL
-
-Update your `.env` file with your database credentials:
-
-```env
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=tailadmin_db
-DB_USERNAME=your_username
-DB_PASSWORD=your_password
-```
-
-Create the database:
-
-```bash
-# MySQL
-mysql -u root -p -e "CREATE DATABASE tailadmin_db;"
-
-# PostgreSQL
-createdb tailadmin_db
-```
-
-Run migrations:
-
-```bash
 php artisan migrate
-```
-
-### Step 7: (Optional) Seed the Database
-
-If you want sample data:
-
-```bash
-php artisan db:seed
-```
-
-### Step 8: Storage Link
-
-Create a symbolic link for file storage:
-
-```bash
-php artisan storage:link
-```
-
-## 🏃 Running the Application
-
-### Development Mode (Recommended)
-
-The easiest way to start development is using the built-in script:
-
-```bash
-composer run dev
-```
-
-This single command starts:
-- ✅ Laravel development server (http://localhost:8000)
-- ✅ Vite dev server for hot module reloading
-- ✅ Queue worker for background jobs
-- ✅ Log monitoring
-
-**Access your application at:** [http://localhost:8000](http://localhost:8000)
-
-### Manual Development Setup
-
-If you prefer to run services individually in separate terminal windows:
-
-**Terminal 1 - Laravel Server:**
-```bash
-php artisan serve
-```
-
-**Terminal 2 - Frontend Assets:**
-```bash
 npm run dev
-```
+php artisan serve
 
-### Building for Production
+Akses:
 
-#### Build Frontend Assets
+http://localhost:8000
+📥 Upload & Penyimpanan Data
 
-```bash
-npm run build
-```
+Upload file Excel
 
-#### Optimize Laravel
+Sistem membaca seluruh sheet
 
-```bash
-# Clear and cache configuration
-php artisan config:cache
+Validasi otomatis:
 
-# Cache routes
-php artisan route:cache
+Tanggal kosong
 
-# Cache views
-php artisan view:cache
+On Site sebelum PO
 
-# Optimize autoloader
-composer install --optimize-autoloader --no-dev
-```
+Data kosong
 
-#### Production Environment
+Sistem mendeteksi typo & kemiripan nama
 
-Update your `.env` for production:
+Simpan ke database menggunakan transaksi
 
-```env
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://yourdomain.com
-```
+📈 Mode Visualisasi Data
+Mode Fungsi
+Tren Total biaya per bulan
+Distribusi Porsi volume barang
+Biaya Perbandingan total harga per barang
+🔐 Validasi Sistem
 
+Validasi tanggal PO & On Site
 
-## 🧪 Testing
+Prevent duplicate data (nama + PO date)
 
-Run the test suite using Pest:
+Batch upsert untuk performa tinggi
 
-```bash
-composer run test
-```
+Error handling dengan notifikasi detail
 
-Or manually:
-
-```bash
+📁 Struktur Utama
+app/
+├── Models/Logistik.php
+├── Livewire/
+├── Exports/
+resources/
+├── views/
+├── js/
+├── css/
+database/
+├── migrations/
+🧪 Testing
 php artisan test
-```
+🏷️ Lisensi
 
-Run with coverage:
+UI template menggunakan TailAdmin.
 
-```bash
-php artisan test --coverage
-```
+Silakan lihat ketentuan lisensi resmi TailAdmin di:
 
-Run specific tests:
+https://tailadmin.com/license
 
-```bash
-php artisan test --filter=ExampleTest
-```
+👨‍💻 Catatan
 
-## 📜 Available Commands
+Aplikasi ini dirancang untuk:
 
-### Composer Scripts
+Monitoring distribusi logistik
 
-```bash
-# Start development environment
-composer run dev
+Analisis biaya & volume barang
 
-# Run tests
-composer run test
+Import data dari sistem eksternal berbasis Excel
 
-# Code formatting (if configured)
-composer run format
-
-# Static analysis (if configured)
-composer run analyze
-```
-
-### NPM Scripts
-
-```bash
-# Start Vite dev server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Lint JavaScript/TypeScript
-npm run lint
-
-# Format code
-npm run format
-```
-
-### Artisan Commands
-
-```bash
-# Start development server
-php artisan serve
-
-# Run migrations
-php artisan migrate
-
-# Rollback migrations
-php artisan migrate:rollback
-
-# Fresh migrations with seeding
-php artisan migrate:fresh --seed
-
-# Generate application key
-php artisan key:generate
-
-# Clear all caches
-php artisan optimize:clear
-
-# Cache everything for production
-php artisan optimize
-
-# Create symbolic link for storage
-php artisan storage:link
-
-# Start queue worker
-php artisan queue:work
-
-# List all routes
-php artisan route:list
-
-# Create a new controller
-php artisan make:controller YourController
-
-# Create a new model
-php artisan make:model YourModel -m
-
-# Create a new migration
-php artisan make:migration create_your_table
-```
-
-## 📁 Project Structure
-
-```
-tailadmin-laravel/
-├── app/                    # Application logic
-│   ├── Http/              # Controllers, Middleware, Requests
-│   ├── Models/            # Eloquent models
-│   └── Providers/         # Service providers
-├── bootstrap/             # Framework bootstrap files
-├── config/                # Configuration files
-├── database/              # Migrations, seeders, factories
-│   ├── migrations/
-│   ├── seeders/
-│   └── factories/
-├── public/                # Public assets (entry point)
-│   ├── build/            # Compiled assets (generated)
-│   └── index.php         # Application entry point
-├── resources/             # Views and raw assets
-│   ├── css/              # Stylesheets (Tailwind)
-│   ├── js/               # JavaScript files (Alpine.js)
-│   └── views/            # Blade templates
-├── routes/                # Route definitions
-│   ├── web.php           # Web routes
-│   ├── api.php           # API routes
-│   └── console.php       # Console routes
-├── storage/               # Logs, cache, uploads
-│   ├── app/
-│   ├── framework/
-│   └── logs/
-├── tests/                 # Pest test files
-│   ├── Feature/
-│   └── Unit/
-├── .env.example           # Example environment file
-├── artisan                # Artisan CLI
-├── composer.json          # PHP dependencies
-├── package.json           # Node dependencies
-├── vite.config.js         # Vite configuration
-└── tailwind.config.js     # Tailwind configuration
-```
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-#### "Class not found" errors
-```bash
-composer dump-autoload
-```
-
-#### Permission errors on storage/bootstrap/cache
-```bash
-chmod -R 775 storage bootstrap/cache
-```
-
-#### NPM build errors
-```bash
-rm -rf node_modules package-lock.json
-npm install
-```
-
-#### Clear all caches
-```bash
-php artisan optimize:clear
-```
-
-#### Database connection errors
-- Check `.env` database credentials
-- Ensure database server is running
-- Verify database exists
-
-## 🔄 Update Log
-
-### [2025-12-29]
-- Added Date Picker in Statistics Chart
-
-## License
-
-Refer to our [LICENSE](https://tailadmin.com/license) page for more information.
+Demo sistem manajemen logistik modern berbasis Laravel + Livewire
